@@ -39,8 +39,6 @@ services:
     container_name: vm-server
     env_file:
       - .env
-    ports:
-      - "8002:8080"
     volumes:
       - rest_data:/app/data
     networks:
@@ -54,8 +52,6 @@ services:
   vm-web:
     image: ghcr.io/musikzugsn/vm-web:latest
     container_name: vm-web
-    ports:
-      - "8001:80"
     volumes:
       - web_static:/usr/share/nginx/html/static
     networks:
