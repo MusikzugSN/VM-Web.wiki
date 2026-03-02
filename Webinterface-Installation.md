@@ -33,7 +33,5 @@ vm-web:
     - "8001:80"
   volumes:
     - web_static:/usr/share/nginx/html/static
-  networks:
-    - public
   restart: unless-stopped
 ```
