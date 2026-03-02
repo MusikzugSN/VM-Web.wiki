@@ -1,1 +1,5 @@
-[[ Web-Install ]]
+
+
+## Inhalt
+* [[ Webinterface-Installation ]]
+* [[ Server-Installation ]]
