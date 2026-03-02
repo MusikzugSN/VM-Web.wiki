@@ -7,4 +7,7 @@ Willkommen im Wiki vom Vereinsmanager des Musikzug Schloss Neuhaus. Wir bauen zu
 * [Server](https://github.com/MusikzugSN/VM-Restfull)
 * [Drucker Service](https://github.com/MusikzugSN/VM-PrintService)
 
+## Inhalt
+[[ de/Features/Funktionen ]]
+
 # Englisch
