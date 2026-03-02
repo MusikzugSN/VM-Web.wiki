@@ -72,17 +72,17 @@ networks:
     external: true
   internal:
 ```
-Nutze die `.env` Datei von [[ Server-Installation ]]. Und passe diese auf deinen Use-Case an.
-
-Starte anschließend einmal den Stack, damit alle Dateien schon existieren.
-```
-
-```
+Nutze die `.env` Datei von [[ Server-Installation ]].
 
 ## Datenbank vorbereiten
+Starte erstmal den Stack.
+```sh
+docker compose up -d
+```
+
 Nach dem Start der Container muss die MySQL‑Datenbank eingerichtet werden. 
 Als erstes holen wir das root Passwort aus den docker logs:
-```bash
+```sh
 docker logs vm-db | grep generated
 ```
 Anschließend führen wir im Datenbankcontainer eine Anmeldung auf die Datenbank aus.
@@ -96,5 +96,26 @@ CREATE USER 'vmanager'@'vm-server' IDENTIFIED BY 'vmanager'; # vm-server ist der
 GRANT ALL PRIVILEGES ON vereinsmanager.* TO 'vmanager'@'vm-server';
 FLUSH PRIVILEGES;
 ```
+
+Stoppe nun den Stack wieder.
+```sh
+docker compose down
+```
+
+## Webinterface vorbereiten
+Navigiere in deinen Mountpoint oder Dockervolume und füge in `assets/` das Logo (`64x64`) und Banner (`400x150`) deines Vereins ein. Bearbeite anschließend die `config.json` und passe die Werte an.
+
+## Server vorbereiten
+Passe nun die `.env` Datei auf deinen Use-Case an. Lege einen Benutzernamen (`vmanager`), Passwort und Namen(`vereinsmanager`) für die Verbindung fest. Die Werte brauchen wir gleich. Beachte das der Key eines OAuth-Providers nicht mehr geändert werden sollte. Wenn dies benötigt wird, passe auch die Datenbankeinträge in der `Users`-Tabelle an.
+
+Führe nun die `gennerateKeys.sh` im gemounteten Verzeichnis aus. Diese sollte - im `keys/` - eine `public_key.pem` und eine `private_key.pem` erstellt haben.
+
+Nun können wir den Stack starten.
+```sh
+docker compose up -d
+```
+Der erste Benutzer ist `install` mit dem Passwort `install`. Dieser ist nur vorhanden, solange kein Adminbenutzer erstelt ist. Mache dies als erstes.
+
+
 
 
