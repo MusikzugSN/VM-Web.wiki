@@ -34,9 +34,9 @@ services:
       - internal
     restart: unless-stopped
 
-  vm-rest:
+  vm-server:
     image: ghcr.io/musikzugsn/vm-restfull:latest
-    container_name: vm-rest
+    container_name: vm-server
     env_file:
       - .env
     ports:
