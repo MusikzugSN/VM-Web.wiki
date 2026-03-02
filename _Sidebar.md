@@ -2,3 +2,5 @@
 * [[ Funktionen ]]
 * [[ Installation ]]
   * [[ Webinterface-Installation ]]
+  * [[ Server-Installation ]]
+  * [[ Gesamtinstallation ]]
