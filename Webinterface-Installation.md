@@ -10,4 +10,30 @@ Das Webinterface basiert auf `lscr.io/linuxserver/nginx:1.28.2` und stellt die g
   }
 }
 ```
-Wichtig ist, dass das Feld `backedApiUrl` auf die Installation angepasst wird. Für ein System welches öffentlich zur Verfügung steht nutzen Sie umbedingt, `https` da die Verbindung sonst unverschlüsselt erfolgt. 
+Wichtig ist, dass das Feld `backedApiUrl` auf die Installation angepasst wird. Für ein System welches öffentlich zur Verfügung steht nutzen Sie umbedingt, `https` da die Verbindung sonst unverschlüsselt erfolgt.
+
+## Beispiele
+Via CLI:
+```cli
+docker run -d \
+  --name vm-web \
+  --restart unless-stopped \
+  -p 8001:80 \
+  -v web_static:/usr/share/nginx/html/static \
+  ghcr.io/musikzugsn/vm-web:latest
+```
+
+
+Via Docker-Compose:
+```yml
+vm-web:
+  image: ghcr.io/musikzugsn/vm-web:latest
+  container_name: vm-web
+  ports:
+    - "8001:80"
+  volumes:
+    - web_static:/usr/share/nginx/html/static
+  networks:
+    - public
+  restart: unless-stopped
+```
