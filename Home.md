@@ -9,5 +9,4 @@ Willkommen im Wiki vom Vereinsmanager des Musikzug Schloss Neuhaus. Wir bauen zu
 
 ## Inhalt
 [[ Funktionen ]]
-
-# Englisch
+[[ Installation ]]
