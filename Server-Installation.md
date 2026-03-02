@@ -1,5 +1,8 @@
 # Einleitung
 Der Server basiert auf dem Image `mcr.microsoft.com/dotnet/aspnet:9.0` und stellt die REST‑API des Vereinsmanagers bereit. Die Anwendung läuft standardmäßig auf Port 8080 und benötigt eine funktionierende MySQL‑Datenbank. Persistente Daten wie Logs, Schlüsseldateien oder generierte Inhalte werden im Container unter `/app/data` abgelegt und sollten deshalb als Volume gemountet werden. Die Konfiguration erfolgt über eine .env‑Datei, in der insbesondere Datenbankzugang, OAuth‑Provider und JWT‑Einstellungen hinterlegt werden.
+
+## Beispiele
+.env Datei:
 ```env
 # General
 FRONTEND_URL=http://localhost:4200
@@ -23,4 +26,31 @@ SERILOG__WRITETO__2__ARGS__ROLLINGINTERVAL=Day
 # JWT
 JWT__ISSUER=Vereinsmanager.Server.Server
 JWT__AUDIENCE=Vereinsmanager.Server.Client
+```
+
+In allen Beispielen wird davon ausgegangen das eine MySQL Datenbank vorliegt.
+
+Via CLI:
+```cli
+docker run -d \
+  --name vm-server \
+  --restart unless-stopped \
+  --env-file .env \
+  -p 8002:8080 \
+  -v rest_data:/app/data \
+  ghcr.io/musikzugsn/vm-restfull:latest
+```
+
+Via Docker-Compose:
+```yml
+vm-server:
+  image: ghcr.io/musikzugsn/vm-restfull:latest
+  container_name: vm-server
+  env_file:
+    - .env
+  ports:
+    - "8002:8080"
+  volumes:
+    - rest_data:/app/data
+  restart: unless-stopped
 ```
