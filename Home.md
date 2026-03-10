@@ -4,7 +4,7 @@ Willkommen im Wiki vom Vereinsmanager des Musikzug Schloss Neuhaus. Wir bauen zu
 ## Inhalt
 * [[ Funktionen ]]
 * [[ Installation ]]
-* [[ Mitwirken ]]
+* [[ Contribution Guides ]]
 
 ## Lizenz
 Dieses Projekt steht unter der GNU General Public License v3.0 (GPLv3). Der vollständige Lizenztext befindet sich in der Datei LICENSE in jedem Repository oder unter [https://www.gnu.org/licenses/gpl-3.0.de.html](https://www.gnu.org/licenses/gpl-3.0.de.html). Mit Beiträgen zu diesem Projekt erklärst du dich einverstanden, dass deine Änderungen ebenfalls unter der GPLv3 veröffentlicht werden.
