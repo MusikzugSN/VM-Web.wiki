@@ -4,3 +4,7 @@
   * [[ Webinterface-Installation ]]
   * [[ Server-Installation ]]
   * [[ Gesamtinstallation ]]
+* [[ Contribution Guides ]]
+  * [[ Allgemeine Informationen ]]
+  * [[ Web Projekt ]]
+  * [[ Server Projekt ]]
