@@ -101,18 +101,14 @@ docker compose up -d
 ```
 
 Nach dem Start der Container muss die MySQL‑Datenbank eingerichtet werden. 
-Als erstes holen wir das root Passwort aus den docker logs:
-```sh
-docker logs vm-db | grep generated
-```
-Anschließend führen wir im Datenbankcontainer eine Anmeldung auf die Datenbank aus.
+Dafür führen wir im Datenbankcontainer eine Anmeldung auf die Datenbank aus.
 ```sh
 docker exec -it vm-db mysql -u root -p
 ```
 Dort erstellen wir nun eine neue Datenbank, mit einem neuen Benutzer. Bitte führe die Zeilen einzeln aus.
 ```sql
 CREATE DATABASE vereinsmanager;
-CREATE USER 'vmanager'@'vm-server' IDENTIFIED BY 'vmanager'; # vm-server ist der Containername, so wird sichergestellt das nur der eine Container an der DB arbeiten kann.
+CREATE USER 'vmanager'@'%' IDENTIFIED BY 'vmanager'; # % ist ok solange die DB nicht von außen erreichbar ist.
 GRANT ALL PRIVILEGES ON vereinsmanager.* TO 'vmanager'@'vm-server';
 FLUSH PRIVILEGES;
 ```
