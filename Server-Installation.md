@@ -1,22 +1,28 @@
 # Einleitung
 Der Server basiert auf dem Image `mcr.microsoft.com/dotnet/aspnet:9.0` und stellt die REST‑API des Vereinsmanagers bereit. Die Anwendung läuft standardmäßig auf Port 8080 und benötigt eine funktionierende MySQL‑Datenbank. Persistente Daten wie Logs, Schlüsseldateien oder generierte Inhalte werden im Container unter `/app/data` abgelegt und sollten deshalb als Volume gemountet werden. Die Konfiguration erfolgt über eine .env‑Datei, in der insbesondere Datenbankzugang, OAuth‑Provider und JWT‑Einstellungen hinterlegt werden.
 
-// Todo: ersetzen
-// Todo: chmod....
 ## Beispiele
 .env Datei:
 ```env
+
 # General
-FRONTEND_URL=http://localhost:4200
+FRONTEND_URL=https://noten.mein-verein.local
 
 # Database
-ConnectionStrings__MySqlConnection=Server=vm-db;Port=3306;Database=vereinsmanager;Uid=vmanager;Pwd=vmanager
+DATABASE__SERVER=vm-db
+DATABASE__PASSWORD=password_from_vereinsmanager_user
+DATABASE__DATABASE=vereinsmanager
 
-# OAuth Provider 1
-OAUTH__1__PROVIDERKEY=musikzug
-OAUTH__1__DISPLAYNAME=Mein Musikzug
-OAUTH__1__ISSUERURL=http://localhost:8080/realms/master
-OAUTH__1__CLIENTID=vm-web
+DATABASE__PROVIDER=MySql
+DATABASE__PORT=3306
+DATABASE__USER=vmanager
+
+OAuthProviders
+# OAuth
+OAUTHPROVIDERS__0__PROVIDERKEY=keycloack
+OAUTHPROVIDERS__0__DISPLAYNAME=Mein Keycloack
+OAUTHPROVIDERS__0__ISSUERURL=https://auth.mein-verein.local/realms/verein
+OAUTHPROVIDERS__0__CLIENTID=vm-web
 
 # Serilog
 SERILOG__MINIMUMLEVEL=Information
@@ -25,9 +31,9 @@ SERILOG__WRITETO__2__NAME=File
 SERILOG__WRITETO__2__ARGS__PATH=data/logs/log.txt
 SERILOG__WRITETO__2__ARGS__ROLLINGINTERVAL=Day
 
-# JWT
-JWT__ISSUER=Vereinsmanager.Server.Server
-JWT__AUDIENCE=Vereinsmanager.Server.Client
+#JWT
+JWT__ISSUER=Vereinsmanager.Server.MeinVerein
+JWT__AUDIENCE=Vereinsmanager.Client.MeinVerein
 ```
 
 In allen Beispielen wird davon ausgegangen das eine MySQL Datenbank vorliegt.
