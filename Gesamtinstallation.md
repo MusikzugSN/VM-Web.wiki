@@ -18,6 +18,9 @@ Diese Maßnahmen reduzieren Angriffsflächen und sorgen dafür, dass Webinterfac
 Die folgende Compose‑Datei stellt MySQL, den REST‑Server und das Webinterface bereit. Die Dienste sind in interne und öffentliche Netzwerke getrennt, damit nur notwendige Komponenten von außen erreichbar sind. 
 
 Achtung: Es werden hier wird davon ausgegangen, dass das Nerzwerk `proxy` bereits existiert und nur über einen Reverse Proxy erreichbar ist. Die Weiterleitungen (`80` => `Web`, `8080` => `Server`) wurden bereits konfiguriert.
+
+Wichtig: Stelle sicher das der Benutzer auf die Ordner `/opt/Vereinsmanager/` zugreifen kann.
+
 ```yml
 services:
   db:
