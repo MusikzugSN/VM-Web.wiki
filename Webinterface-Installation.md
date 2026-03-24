@@ -1,5 +1,5 @@
 # Einleitung
-Das Webinterface basiert auf `lscr.io/linuxserver/nginx:1.28.2` und stellt die gebaute Angular‑Anwendung (Client-Side-Rendering) über Port 80 bereit. Für zusätzliche Dateien wie Logos oder Banner sollte `/usr/share/nginx/html/static` gemountet werden, sondern im laufenden Betrieb abgelegt oder ausgetauscht werden können. Die Anwendung lädt diese Dateien über die Pfade aus der config.json, die bei Bedarf angepasst werden muss:
+Das Webinterface basiert auf `lscr.io/linuxserver/nginx:1.28.2` und stellt die gebaute Angular‑Anwendung (Client-Side-Rendering) über Port 80 bereit. Für zusätzliche Dateien wie Logos oder Banner sollte `/config/www/static` gemountet werden, sondern im laufenden Betrieb abgelegt oder ausgetauscht werden können. Die Anwendung lädt diese Dateien über die Pfade aus der config.json, die bei Bedarf angepasst werden muss:
 
 ```json
 {
@@ -19,7 +19,7 @@ docker run -d \
   --name vm-web \
   --restart unless-stopped \
   -p 8001:80 \
-  -v web_static:/usr/share/nginx/html/static \
+  -v web_static:/config/www/static \
   ghcr.io/musikzugsn/vm-web:latest
 ```
 
@@ -32,6 +32,6 @@ vm-web:
   ports:
     - "8001:80"
   volumes:
-    - web_static:/usr/share/nginx/html/static
+    - web_static:/config/www/static
   restart: unless-stopped
 ```
