@@ -28,6 +28,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    environment:
+      MYSQL_ROOT_PASSWORD: "RootPassword"
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
@@ -35,7 +37,7 @@ services:
     restart: unless-stopped
 
   vm-server:
-    image: ghcr.io/musikzugsn/vm-restfull:latest
+    image: ghcr.io/musikzugsn/vm-restfull:v0.0.7
     container_name: vm-server
     env_file:
       - .env
@@ -44,24 +46,43 @@ services:
     networks:
       - proxy
       - internal
+    ports:
+     - "8001:8080"
     depends_on:
       db:
         condition: service_healthy
     restart: unless-stopped
 
   vm-web:
-    image: ghcr.io/musikzugsn/vm-web:latest
+    image: ghcr.io/musikzugsn/vm-web:v0.0.6-beta
     container_name: vm-web
     volumes:
-      - web_static:/usr/share/nginx/html/static
+      - web_static:/config/www/static
     networks:
       - proxy
+    ports:
+     - "8002:80"
     restart: unless-stopped
 
 volumes:
   mysql_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /opt/Vereinsmanager/mysql
+      o: bind
   rest_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /opt/Vereinsmanager/backend_data
+      o: bind
   web_static:
+    driver: local
+    driver_opts:
+      type: none
+      device: /opt/Vereinsmanager/web_static
+      o: bind
 
 networks:
   proxy:
