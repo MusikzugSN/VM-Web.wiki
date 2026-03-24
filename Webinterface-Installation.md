@@ -3,7 +3,7 @@ Das Webinterface basiert auf `lscr.io/linuxserver/nginx:1.28.2` und stellt die g
 
 ```json
 {
-  "backedApiUrl": "http://localhost:5000",
+  "backedApiUrl": "https://api.mein-verein.local",
   "images": {
     "logo": "/assets/logo.png",
     "loginBanner": "/assets/loginBanner.png"
