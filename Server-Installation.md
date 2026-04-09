@@ -26,8 +26,8 @@ OAUTHPROVIDERS__0__CLIENTID=vm-web
 
 # Serilog
 SERILOG__MINIMUMLEVEL=Information
-SERILOG__WRITETO__1__NAME=Console
-SERILOG__WRITETO__2__NAME=File
+SERILOG__WRITETO__1__NAME=Console # Aktuell stehen nur File und Console zur Verfügung.
+SERILOG__WRITETO__2__NAME=File # Wenn weitere Elemente gebraucht werden, können diese ergänzt werden.
 SERILOG__WRITETO__2__ARGS__PATH=data/logs/log.txt
 SERILOG__WRITETO__2__ARGS__ROLLINGINTERVAL=Day
 
